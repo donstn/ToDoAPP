@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Todo</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <h1>Todo</h1>
+      <div class="header-actions">
+        <button id="export-btn" type="button" class="header-btn" aria-label="Export tasks to JSON file">Export</button>
+        <button id="import-btn" type="button" class="header-btn" aria-label="Import tasks from JSON file">Import</button>
+        <input id="import-file" type="file" accept=".json,application/json" hidden />
+      </div>
+    </header>
+
+    <form id="add-form" class="add-form" autocomplete="off">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What needs to be done?"
+        aria-label="New task"
+        maxlength="200"
+        required
+      />
+      <button type="submit">Add</button>
+    </form>
+
+    <div class="toolbar">
+      <input
+        id="search-input"
+        class="search-input"
+        type="search"
+        placeholder="Search tasks, descriptions, subtasks..."
+        aria-label="Search tasks"
+      />
+      <div class="toolbar-row">
+        <div class="filter-group" role="group" aria-label="Filter by status">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="filter-btn" data-filter="active" aria-pressed="false">Active</button>
+          <button type="button" class="filter-btn" data-filter="done" aria-pressed="false">Completed</button>
+        </div>
+        <select id="sort-select" class="sort-select" aria-label="Sort tasks">
+          <option value="created-desc">Newest first</option>
+          <option value="created-asc">Oldest first</option>
+          <option value="deadline-asc">Deadline ↑</option>
+          <option value="deadline-desc">Deadline ↓</option>
+        </select>
+      </div>
+    </div>
+
+    <ul id="task-list" class="task-list" aria-live="polite"></ul>
+
+    <p id="empty-state" class="empty-state" hidden>No tasks yet. Add your first one above.</p>
+  </main>
+
+  <div id="modal-backdrop" class="modal-backdrop" role="presentation" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-describedby="modal-body">
+      <h2 id="modal-title"></h2>
+      <p id="modal-body"></p>
+      <div class="modal-actions">
+        <button type="button" id="modal-cancel" class="modal-cancel"></button>
+        <button type="button" id="modal-secondary" class="modal-secondary" hidden></button>
+        <button type="button" id="modal-confirm" class="modal-confirm"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,839 @@
+:root {
+  --bg-gradient-start: #2a1352;
+  --bg-gradient-end: #4b1e87;
+  --surface: #ffffff;
+  --surface-alt: #faf8ff;
+  --border: #e4dcf5;
+  --text: #1f1235;
+  --muted: #5e537a;
+  --accent: #5a2ca0;
+  --accent-hover: #45217d;
+  --accent-soft: #ede5fb;
+  --gold: #d4af37;
+  --gold-soft: #f8efce;
+  --danger: #a32a3b;
+  --danger-hover: #7f1f2d;
+  --danger-soft: #fbe4e7;
+  --radius: 10px;
+  --shadow: 0 2px 4px rgba(42, 19, 82, 0.08),
+            0 12px 32px rgba(42, 19, 82, 0.18);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: linear-gradient(135deg, var(--bg-gradient-start), var(--bg-gradient-end));
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: clamp(15px, 2.6vw, 17px);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(12px, 4vw, 48px);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app {
+  width: 100%;
+  max-width: 560px;
+  padding: clamp(18px, 4vw, 28px);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: clamp(14px, 3vw, 20px);
+}
+
+.header-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.header-btn {
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.header-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(22px, 5vw, 28px);
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+h1::before {
+  content: "♛";
+  color: var(--gold);
+  font-size: 0.9em;
+}
+
+.add-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: clamp(14px, 3vw, 20px);
+}
+
+.add-form input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 12px 14px;
+  font-size: 15px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.add-form input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.add-form input::placeholder {
+  color: #6b6385;
+  opacity: 1;
+}
+
+button:focus-visible,
+input[type="checkbox"]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.add-form button {
+  flex: 0 0 auto;
+  padding: 12px 20px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  transition: background 0.15s, transform 0.05s;
+  min-height: 44px;
+}
+
+.add-form button:hover {
+  background: var(--accent-hover);
+}
+
+.add-form button:active {
+  transform: translateY(1px);
+}
+
+/* Toolbar: search + filter + sort */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 14px;
+  font-size: 15px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  min-height: 42px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.search-input::placeholder {
+  color: #6b6385;
+  opacity: 1;
+}
+
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.toolbar-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.filter-group {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: #fff;
+}
+
+.filter-btn {
+  padding: 8px 14px;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--border);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  min-height: 38px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.filter-btn:last-child {
+  border-right: none;
+}
+
+.filter-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.filter-btn[aria-pressed="true"] {
+  background: var(--accent);
+  color: #fff;
+}
+
+.sort-select {
+  padding: 8px 12px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  outline: none;
+  min-height: 38px;
+  margin-left: auto;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.sort-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.task-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.task {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  background: var(--surface-alt);
+  transition: background 0.15s, border-color 0.15s;
+}
+
+.task.done {
+  background: #fff;
+}
+
+.task-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.task-check {
+  width: 20px;
+  height: 20px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.task-text {
+  flex: 1 1 200px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  font-weight: 500;
+}
+
+.task.done .task-text {
+  text-decoration: line-through;
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.task-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+.icon-btn {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.icon-btn:hover {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+.delete-btn {
+  flex-shrink: 0;
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--danger);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+  min-width: 44px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.delete-btn:hover {
+  background: var(--danger-soft);
+  border-color: #f0c4ca;
+  color: var(--danger-hover);
+}
+
+/* Overdue task highlight */
+.task.overdue {
+  border-color: #f0c4ca;
+  background: #fff5f6;
+}
+
+.task.overdue.done {
+  border-color: var(--border);
+  background: #fff;
+}
+
+/* Meta row: created + deadline */
+.task-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin: 6px 0 0 32px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.meta-sep {
+  color: var(--border);
+}
+
+.meta-due {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.meta-due.overdue {
+  background: #fbe4e7;
+  color: var(--danger);
+  animation: overduePulse 2.4s ease-in-out infinite;
+}
+
+.task.done .meta-due {
+  background: #f0eef5;
+  color: var(--muted);
+  animation: none;
+}
+
+@keyframes overduePulse {
+  0%, 100% { background: #fbe4e7; box-shadow: 0 0 0 0 rgba(163, 42, 59, 0); }
+  50%      { background: #f7c9cf; box-shadow: 0 0 0 4px rgba(163, 42, 59, 0.08); }
+}
+
+/* Deadline editor */
+.task-deadline-editor .deadline-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.deadline-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  min-height: 36px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.deadline-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.deadline-clear-btn {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.deadline-clear-btn:hover {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border-color: var(--accent-soft);
+}
+
+/* Expanded panel (description + subtasks) */
+.task-panel {
+  margin-top: 12px;
+  padding-top: 12px;
+  padding-left: 32px;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.panel-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+
+.task-desc-input {
+  width: 100%;
+  padding: 10px 12px;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  resize: vertical;
+  min-height: 56px;
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.task-desc-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.task-desc-input::placeholder {
+  color: #6b6385;
+  opacity: 1;
+}
+
+/* Subtasks */
+.subtask-list {
+  list-style: none;
+  margin: 0 0 8px;
+  padding: 0;
+}
+
+.subtask {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px;
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 6px;
+}
+
+.subtask-check {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.subtask-text {
+  flex: 1;
+  font-size: 14px;
+  min-width: 0;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+.subtask.done .subtask-text {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+.subtask-delete-btn {
+  flex-shrink: 0;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--danger);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius);
+  min-width: 32px;
+  min-height: 32px;
+  transition: background 0.15s, color 0.15s;
+}
+
+.subtask-delete-btn:hover {
+  background: var(--danger-soft);
+  color: var(--danger-hover);
+}
+
+.subtask-form {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.subtask-input {
+  flex: 1 1 160px;
+  min-width: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  outline: none;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.subtask-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.subtask-input::placeholder {
+  color: #6b6385;
+  opacity: 1;
+}
+
+.subtask-add-btn {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  color: #fff;
+  background: var(--accent);
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 0.15s;
+}
+
+.subtask-add-btn:hover {
+  background: var(--accent-hover);
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+  margin: 16px 0 0;
+  font-style: italic;
+}
+
+/* Very narrow phones (e.g., 320px) — input and button stack via flex-wrap automatically;
+   this just keeps the delete button compact so a long task still fits. */
+@media (max-width: 340px) {
+  .delete-btn {
+    padding: 8px 10px;
+  }
+}
+
+/* Landscape on short phones — keep app reachable, slim vertical padding */
+@media (orientation: landscape) and (max-height: 500px) {
+  body {
+    align-items: stretch;
+    padding: 8px;
+  }
+  .app {
+    margin: 0 auto;
+    padding: 14px 18px;
+    border-top-width: 3px;
+  }
+  h1 {
+    margin: 0 0 10px;
+    font-size: 20px;
+  }
+  .add-form {
+    margin-bottom: 10px;
+  }
+  .task {
+    padding: 8px 12px;
+    margin-bottom: 6px;
+  }
+  .task-panel {
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 10px;
+  }
+}
+
+/* On narrow widths, push action buttons onto their own row under the task text */
+@media (max-width: 480px) {
+  .task-actions {
+    margin-left: 32px; /* align under text, past the checkbox */
+    flex-basis: 100%;
+  }
+  .icon-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .delete-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+    min-height: 34px;
+  }
+  .task-panel {
+    padding-left: 0;
+  }
+  .task-meta {
+    margin-left: 32px;
+    font-size: 11px;
+  }
+  .meta-due {
+    padding: 2px 8px;
+  }
+  .sort-select {
+    margin-left: 0;
+    flex: 1 1 100%;
+  }
+  .filter-group {
+    flex: 1 1 100%;
+  }
+  .filter-btn {
+    flex: 1;
+  }
+}
+
+/* Large screens — give the card a touch more breathing room */
+@media (min-width: 900px) {
+  .app {
+    max-width: 640px;
+  }
+}
+
+/* High-DPI / 4K — cap font scaling already handled by clamp() */
+
+/* Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(31, 18, 53, 0.55);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  z-index: 100;
+  animation: modalFade 0.15s ease;
+}
+
+.modal-backdrop[hidden] {
+  display: none;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 20px 50px rgba(31, 18, 53, 0.45);
+  max-width: 420px;
+  width: 100%;
+  padding: 22px 24px 20px;
+  animation: modalRise 0.18s ease;
+}
+
+.modal h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.2px;
+}
+
+.modal p {
+  margin: 0 0 18px;
+  color: var(--text);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+.modal-cancel,
+.modal-secondary,
+.modal-confirm {
+  padding: 10px 18px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: var(--radius);
+  cursor: pointer;
+  min-height: 40px;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.modal-cancel {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+.modal-cancel:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent-soft);
+  color: var(--accent);
+}
+
+.modal-secondary {
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-soft);
+  color: var(--accent);
+}
+
+.modal-secondary:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+.modal-confirm {
+  background: var(--accent);
+  border: 1px solid var(--accent);
+  color: #fff;
+}
+
+.modal-confirm:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+.modal-confirm.danger {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+.modal-confirm.danger:hover {
+  background: var(--danger-hover);
+  border-color: var(--danger-hover);
+}
+
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Modal on narrow phones — buttons fill width for easier tapping */
+@media (max-width: 380px) {
+  .modal-actions {
+    flex-direction: column-reverse;
+  }
+  .modal-cancel,
+  .modal-secondary,
+  .modal-confirm {
+    width: 100%;
+  }
+}
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
