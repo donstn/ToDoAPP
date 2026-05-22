@@ -29,18 +29,18 @@ If a feature seems to need a library, write it from scratch using browser built-
 
 These are part of the platform and fine to use:
 - DOM APIs, `addEventListener`, `querySelector`
-- `localStorage` (storage keys: `todo.tasks.v1`, `todo.prefs.v1`)
+- `localStorage` (storage key: `todo.tasks.v1`)
 - `FileReader`, `Blob`, `URL.createObjectURL` (for import/export)
 - `Intl.DateTimeFormat` via `Date.prototype.toLocaleDateString` (for date formatting)
 - `JSON.parse` / `JSON.stringify`
-- Unicode glyphs in text content (`♛`, `✕`, etc.) — these are characters, not assets
+- Unicode glyphs in text content (`✕`, `↑`, `↓`, etc.) — these are characters, not assets
 
 ## Project structure
 
 Three files, all in the repo root:
 
 - `index.html` — markup, references `styles.css` and `app.js` only
-- `styles.css` — royal purple + gold theme, fluid responsive (works 320px → 1920px+)
+- `styles.css` — royal purple theme, fluid responsive (works 320px → 1920px+)
 - `app.js` — all logic; renders into `#task-list`, uses event delegation
 
 ## Architecture notes

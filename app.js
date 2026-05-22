@@ -1,5 +1,4 @@
 const STORAGE_KEY = "todo.tasks.v1";
-const PREFS_KEY = "todo.prefs.v1";
 
 const form = document.getElementById("add-form");
 const input = document.getElementById("task-input");
@@ -9,6 +8,7 @@ const searchInput = document.getElementById("search-input");
 const filterGroup = document.querySelector(".filter-group");
 const sortSelect = document.getElementById("sort-select");
 const modal = document.getElementById("modal-backdrop");
+const modalDialog = modal.querySelector(".modal");
 const modalTitle = document.getElementById("modal-title");
 const modalBody = document.getElementById("modal-body");
 const modalConfirm = document.getElementById("modal-confirm");
@@ -21,10 +21,9 @@ const importFile = document.getElementById("import-file");
 let tasks = loadTasks();
 const uiState = {};
 
-const prefs = loadPrefs();
 let searchQuery = "";
-let filterMode = prefs.filterMode || "all";
-let sortMode = prefs.sortMode || "created-desc";
+let filterMode = "all";
+let sortMode = "created-desc";
 
 // ---------- Persistence ----------
 
@@ -56,21 +55,6 @@ function loadTasks() {
 
 function saveTasks() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
-}
-
-function loadPrefs() {
-  try {
-    const raw = localStorage.getItem(PREFS_KEY);
-    if (!raw) return {};
-    const parsed = JSON.parse(raw);
-    return parsed && typeof parsed === "object" ? parsed : {};
-  } catch {
-    return {};
-  }
-}
-
-function savePrefs() {
-  localStorage.setItem(PREFS_KEY, JSON.stringify({ filterMode, sortMode }));
 }
 
 function makeId() {
@@ -125,15 +109,6 @@ function formatIsoDate(iso) {
   return d.toLocaleDateString(undefined, opts);
 }
 
-function daysUntil(iso) {
-  if (!iso) return null;
-  const [y, m, day] = iso.split("-").map(Number);
-  const target = new Date(y, m - 1, day);
-  const now = new Date();
-  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  return Math.round((target - todayStart) / 86400000);
-}
-
 function isOverdue(task) {
   return !!task.deadline && !task.done && task.deadline < todayIso();
 }
@@ -182,16 +157,7 @@ function render() {
 
   const visible = getVisibleTasks();
 
-  if (visible.length === 0) {
-    emptyState.hidden = false;
-    if (tasks.length === 0) {
-      emptyState.textContent = "No tasks yet. Add your first one above.";
-    } else {
-      emptyState.textContent = "No tasks match your filters.";
-    }
-  } else {
-    emptyState.hidden = true;
-  }
+  emptyState.hidden = tasks.length > 0;
 
   for (const task of visible) {
     list.appendChild(renderTask(task));
@@ -283,16 +249,9 @@ function renderTask(task) {
 
     const due = document.createElement("span");
     due.className = "meta-due" + (overdue ? " overdue" : "");
-    const days = daysUntil(task.deadline);
-    if (overdue) {
-      due.textContent = `Overdue · ${formatIsoDate(task.deadline)} (${Math.abs(days)}d ago)`;
-    } else if (days === 0) {
-      due.textContent = `Due today · ${formatIsoDate(task.deadline)}`;
-    } else if (days === 1) {
-      due.textContent = `Due tomorrow · ${formatIsoDate(task.deadline)}`;
-    } else {
-      due.textContent = `Due ${formatIsoDate(task.deadline)} (in ${days}d)`;
-    }
+    due.textContent = overdue
+      ? `Overdue · ${formatIsoDate(task.deadline)}`
+      : `Due ${formatIsoDate(task.deadline)}`;
     meta.appendChild(due);
   }
   li.appendChild(meta);
@@ -511,7 +470,7 @@ function setDeadline(taskId, value) {
 let modalOnConfirm = null;
 let modalOnSecondary = null;
 let modalOnCancel = null;
-let lastFocused = null;
+const focusStack = [];
 
 function openModal({
   title,
@@ -525,8 +484,16 @@ function openModal({
   dangerConfirm = false,
 }) {
   modalTitle.textContent = title || "";
-  modalBody.textContent = body || "";
-  modalBody.hidden = !body;
+
+  if (body) {
+    modalBody.textContent = body;
+    modalBody.hidden = false;
+    modalDialog.setAttribute("aria-describedby", "modal-body");
+  } else {
+    modalBody.textContent = "";
+    modalBody.hidden = true;
+    modalDialog.removeAttribute("aria-describedby");
+  }
 
   if (cancelText) {
     modalCancel.textContent = cancelText;
@@ -553,7 +520,7 @@ function openModal({
   modalOnConfirm = onConfirm || null;
   modalOnSecondary = onSecondary || null;
   modalOnCancel = onCancel || null;
-  lastFocused = document.activeElement;
+  focusStack.push(document.activeElement);
   modal.hidden = false;
 
   if (confirmText) modalConfirm.focus();
@@ -569,11 +536,10 @@ function closeModal(action) {
   modal.hidden = true;
   modalOnConfirm = modalOnSecondary = modalOnCancel = null;
   modalConfirm.classList.remove("danger");
-  modalBody.hidden = false;
-  if (lastFocused && typeof lastFocused.focus === "function") {
-    lastFocused.focus();
+  const prev = focusStack.pop();
+  if (prev && typeof prev.focus === "function") {
+    prev.focus();
   }
-  lastFocused = null;
   if (fn) fn();
 }
 
@@ -761,21 +727,13 @@ filterGroup.addEventListener("click", (e) => {
   for (const b of filterGroup.querySelectorAll(".filter-btn")) {
     b.setAttribute("aria-pressed", b === btn ? "true" : "false");
   }
-  savePrefs();
   render();
 });
 
 sortSelect.addEventListener("change", () => {
   sortMode = sortSelect.value;
-  savePrefs();
   render();
 });
-
-// Restore persisted prefs into UI
-sortSelect.value = sortMode;
-for (const b of filterGroup.querySelectorAll(".filter-btn")) {
-  b.setAttribute("aria-pressed", b.dataset.filter === filterMode ? "true" : "false");
-}
 
 // ---------- Task list events ----------
 
