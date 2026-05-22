@@ -37,11 +37,27 @@ These are part of the platform and fine to use:
 
 ## Project structure
 
-Three files, all in the repo root:
+Files in the repo root:
 
 - `index.html` — markup, references `styles.css` and `app.js` only
 - `styles.css` — royal purple theme, fluid responsive (works 320px → 1920px+)
 - `app.js` — all logic; renders into `#task-list`, uses event delegation
+- `.gitignore` — keeps OS junk, editor configs, secrets, accidental Node artifacts, and user-exported `todo-export-*.json` files out of version control
+- `CLAUDE.md` — this file
+
+## Gitignore discipline
+
+Before finishing **any task that adds or changes files**, check whether the change introduces new artifact patterns that should be ignored. Common categories worth thinking about each time:
+
+- Build outputs / generated files (none expected here — see stack constraint, but check anyway)
+- User-generated data the app writes to disk (e.g., new export filenames if the export format changes)
+- New editor / tool configs the user's setup might drop in (`.vscode/`, `.idea/`, debug logs)
+- Secrets — any new config that could hold tokens or API keys
+- OS junk patterns not yet covered
+
+If a new pattern fits, update `.gitignore` in the same commit. Don't rely on the user to remember.
+
+If you're not sure whether a file should be tracked, ask before staging it — once committed and pushed, removing it from git history is painful.
 
 ## Architecture notes
 

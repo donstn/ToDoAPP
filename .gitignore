@@ -1,0 +1,32 @@
+# OS / system junk
+.DS_Store
+Thumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+ehthumbs.db
+
+# Editor / IDE artifacts
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# Logs
+*.log
+
+# Secrets / environment
+.env
+.env.*
+!.env.example
+
+# Node — not used by this project (see CLAUDE.md), but guard against accidents
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# User-exported data from the running app (Export button downloads these)
+todo-export-*.json
